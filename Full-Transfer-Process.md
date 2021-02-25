@@ -202,7 +202,14 @@ NOTE: your container is tied to the fermi certificates. You will need to log on 
 
 # Merge the files
 The method used here depends on the file type
-## dlana (or other large files)
+## dlana (or other large files) [Joshua Mills]
+The dlana files are fairly large. Presently they contain most all of the reconstruction trees all put together. However, for the final analyses typically we only need a few specific ntuple style trees, rather than upstream variables. So in order to hadd a sample into one file and keep it a workable size we usually want to strip away unnecessary root trees. We do this using the rootcp function. 
+
+First you need to make sure your tufts environment has ROOT. On Tufts, whether you are on fastx as noted above, or an interactive job, or setting up a grid job, you can get ROOT by opening a container. 
+`module load singularity` will load the singularity module. Then `singularity shell --nv /cluster/tufts/wongjiradlab/larbys/larbys-containers/singularity_ubdl_deps_py2_10022019.simg` will start the container. `bash` will then enter a bash shell. 
+
+Now you're inside the container you can get ROOT with: `source /usr/local/root/root-6.16.00/bin/thisroot.sh` Now you're ready to run rootcp. Typically our samples are stored in `/cluster/tufts/wongjiradlab/larbys/data/mcc9/[SAMPLE]/` and the files are then stored in a `data/` folder
+
 ## dlfilter
 
 # Get the POT of the transferred files
