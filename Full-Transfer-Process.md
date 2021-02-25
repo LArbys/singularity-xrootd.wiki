@@ -69,7 +69,7 @@ This step makes a list of all of the files in the data set, the transfer script 
 
 * Run the script
 
-      python make_path_list.py
+      python compile_filelist.py
 
 * The output should be a directory that contains a pathlist file and json file for the dataset (this tutorial will use the pathlist)
 * Copy the pathlist file to the tufts cluster 
@@ -98,6 +98,8 @@ This step makes a list of all of the files in the data set, the transfer script 
       kinit you-username
       kx509
       voms-proxy-init -noregen -rfc -voms fermilab:/fermilab/uboone/Role=Analysis
+
+*copy this output somewhere as you will need it when setting up the container on tufts
 
 # Creating the singularity container 
 
@@ -148,7 +150,7 @@ Note, before actually building the container, we have to download some security 
 
 * copy xfer_xrootd.img to the directory on the tufts cluster you created previously once it finishes. This may take a few minutes.
 
-# Define the setup of files and transfer them
+# Define the setup of files to transfer and transfer them
 
 *log into tufts fastx - this allows you to run in a screen for long jobs 
     
@@ -168,17 +170,43 @@ Note, before actually building the container, we have to download some security 
 
       cd /cluster/tufts/wongjiradlab/larbys/data/mcc9
 
-* edit the setup script (example_setup_container_taritree.sh) to use your username and point to your certificates.
+* edit the setup script (example_setup_container_taritree.sh) to use your username and point to your certificates (you can find this info from the output when you created the certificates on fermilab).
 
 * source the setup script
    
       source example_setup_container_taritree.sh
 
-* Edit the file merged_xfer.py (or make a new version). In the main function, edit the mergedlist variable to point to the pkl file you made.
+* go into the folder you made for this transfer
+
+      cd /cluster/tufts/wongjiradlab/larbys/data/mcc9/<defname>
+    
+* make a directory for your files to go
+     
+     mkdir data
+
+* copy the transfer script
+
+    cp ../xrootd_xfer.py
+    
+* Edit the file xrootd_xfer.py (or make a new version). In the main function, edit FUSER to your tufts username, and SAMPLE_NAME to be the def name of the sample you are transferring.
+*NOTE: If I split the definition at the start I make multiple copies of the script in the same folder so that I can transfer them simultaneously.
+
+* At this point you should have a data folder, the xfer script(s), and a pathlist(s) for the sample
 
 * Run the python script to transfer files.
 
-      python merged_xfer.py
+      source xrootd_xfer.sh
+
+NOTE: your container is tied to the fermi certificates. You will need to log on to the gpvm everyday to renew. Also, if enough time has passed the certificates will completely expire and you will have to make a new container.
+
+# Merge the files
+The method used here depends on the file type
+## dlana (or other large files)
+## dlfilter
+
+# Get the POT of the transferred files
+
+
 
 
        
