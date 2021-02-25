@@ -1,1 +1,189 @@
-Welcome to the singularity-xrootd wiki!
+Welcome to the singularity-xrootd wiki! This wiki will walk through each step of transferring files from Fermilab to tufts and getting them ready to use.
+
+# Summary
+
+These instructions have the specific case of members of the Tufts group in mind when providing example instructions. We use the meitner machine here to build the containers. A similar process will work on any local computer.
+
+## pre-reqs
+
+* account on the meitner machine
+* account on the Tufts-grid
+* a FNAL account
+* sudo access to the meitner machine
+
+## instructions
+
+* Pre-stage the data set (FNAL)
+* Make the pathlist file (FNAL)
+* Setup certificates (FNAL)
+* create singularity container with tools for transferring on (meitner)
+* Define the setup of files to transfer and transfer them (Tufts)
+* Merge the files (Tufts)
+* Get the POT of transferred files (FNAL)
+
+
+# Pre-stage the data set
+This step is necessary only if the data set was processed more than a couple weeks before.
+At this stage if there are more than 5k files, you will want to break this into seperate data sets, just make sure to transfer each data set piece to the same location on tufts.
+
+* NOTE: Throughout this process, use the same fermi gpvm! 
+* Log into the fermi gpvm 
+* Create a work directory
+      
+      cd /uboone/app/users/your-username
+      mkdir xferfiles
+      cd xferfiles
+
+* Setup uboone code (replace the second line with the newest version of uboonecode)
+       
+      source /cvmfs/uboone.opensciencegrid.org/products/setup_uboone.sh
+      setup uboonecode v08_00_00_40 -q e17:prof
+      kinit <fnal-username>
+      kx509
+      voms-proxy-init -noregen -rfc -voms fermilab:/Fermilab/uboone/Role=Analysis
+
+*first split the data set (optional)
+*copy the split script to the working directory of your choice
+   
+      cp /uboone/data/users/kmason/dllee_bookkeeping_xfer_tools/split.py <workdir>
+
+* edit the script based on size of data set, name, and the output name you want
+* run it
+  
+      python split.py
+
+*next pre-stage (if necessary). If you split, you will need to do this for each part. It is useful to run this command in a screen and send the output to a log as it will take a while.
+
+      samweb prestage-dataset --defname <defname> >prestage_log.txt  
+
+
+# Make the pathlist file
+This step makes a list of all of the files in the data set, the transfer script on tufts will use this as an input.
+
+* Copy the example python script to your work directory
+
+      cp /uboone/data/users/kmason/dllee_bookkeeping_xfer_tools/compile_filelist.py .
+
+* Edit the defname variable in the python script to the files you wish to copy. File definitions can be found here: 
+ https://microboone-exp.fnal.gov/at_work/AnalysisTools/    Ask someone in the dl group if you need the username and password.
+
+* Run the script
+
+      python make_path_list.py
+
+* The output should be a directory that contains a pathlist file and json file for the dataset (this tutorial will use the pathlist)
+* Copy the pathlist file to the tufts cluster 
+* In a separate window, log into the tufts cluster. 
+* Go to the data directory (assuming mcc9 in this example)
+
+       cd /cluster/tufts/wongjiradlab/larbys/data/mcc9
+
+* ls to look at the contents. If a folder already exists that matches the files you want to copy, go into that folder. Otherwise, make a new folder and go into it. (i.e. mcc9_v13_bnbnue_corsika)
+
+* copy your pathlist files from fermilab to this location. At this stage, you can remove the "running" from the end of the file name.
+
+
+# Get certificates
+
+* Log back into Fermilab, once you are ready to start transferring. This will need to be redone every day, so it will make your life easier to do this only once you are ready to transfer and the above steps are complete.
+
+* Setup uboone code again
+
+      source /cvmfs/uboone.opensciencegrid.org/products/setup_uboone.sh
+      setup uboonecode v08_00_00_40 -q e17:prof
+
+* Run the following commands to generate certificates:
+    
+      setup jobsub_client
+      kinit you-username
+      kx509
+      voms-proxy-init -noregen -rfc -voms fermilab:/fermilab/uboone/Role=Analysis
+
+# Creating the singularity container 
+
+## Setup singularity on meitner and get the build instructions for the container
+This example is meitner, but the same steps should work on your local computer with singularity version 2 (the version used on the tufts grid) installed.
+
+* make a working directory to build a new container. We provide an example below, but you make whatever directory you want. (doesn't have to be in the same directory as the setup script for example.)
+
+       mkdir containers
+
+* go into the directory and clone the github repository that contains the build instructions for the container.
+
+      cd containers
+      git clone https://github.com/larbys/singularity-xrootd
+
+* source the setup script
+    
+      cd singularity-xrootd
+      source setup_singularity2.sh
+
+## building the container
+
+The main [readme](https://github.com/larbys/singularity-xrootd) for the repo has the general instructions. We provide instructions here as well specific to the meitner machine and for the Tufts group. 
+
+Note, before actually building the container, we have to download some security files from Fermilab and put them in a folder in the `/tmp` directory. (We have to put the files on `/tmp` in order for the singularity build instructions to be able to find them. 
+
+* make a personal folder on `/tmp`. (We use the value of the `USER` environment variable in the example command below.)
+
+      mkdir /tmp/$USER
+
+* get your login credentials from fermilab. Use your Fermilab account name, marked here as fnal-name.
+
+      kinit fnal-name@FNAL.GOV
+
+* we need the login credentials, because we need to transfer certificates from fermilab. We do that by 
+
+      scp -r fnal-name@uboonegpvm04.fnal.gov:/etc/grid-security /tmp/$USER
+      scp fnal-name@uboonegpvm04.fnal.gov:/etc/vomses /tmp/$USER
+      scp fnal-name@uboonegpvm04.fnal.gov:/etc/krb5.conf /tmp/$USER/.
+
+* Edit the container build file, `Singularity`, to copy the certificates from your `tmp` directory. Set the `USER` to your username (on meitner). The following line needs to be changed
+
+      export USER=your-username
+
+* finally, build the container. In the example below, `xfer_xrootd.img`, is used as an example, you can use whatever you like. Note that the environment variable, `SINGULARITY_BIN`, was defined by the `setup_singularity2.sh` script.
+
+      sudo -E $SINGULARITY_BIN build xfer_xrootd.img Singularity
+
+* copy xfer_xrootd.img to the directory on the tufts cluster you created previously once it finishes. This may take a few minutes.
+
+# Define the setup of files and transfer them
+
+*log into tufts fastx - this allows you to run in a screen for long jobs 
+    
+      ssh your-username@fastx-dev.cluster.tufts.edu
+
+* create a screen so that you can close your terminal without killing the transfer
+    
+      screen -S <screenname>
+
+* go to the directory you copied the container to.  In that directory run this to start the container:
+ 
+      module load singularity
+      singularity shell xfer_xrootd.img
+      bash
+
+* go to the data folder
+
+      cd /cluster/tufts/wongjiradlab/larbys/data/mcc9
+
+* edit the setup script (example_setup_container_taritree.sh) to use your username and point to your certificates.
+
+* source the setup script
+   
+      source example_setup_container_taritree.sh
+
+* Edit the file merged_xfer.py (or make a new version). In the main function, edit the mergedlist variable to point to the pkl file you made.
+
+* Run the python script to transfer files.
+
+      python merged_xfer.py
+
+
+       
+
+
+
+      
+
