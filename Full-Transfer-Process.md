@@ -11,7 +11,7 @@ These instructions have the specific case of members of the Tufts group in mind 
 * a FNAL account
 * sudo access to the meitner machine
 
-## instructions
+## Steps
 
 * Pre-stage the data set (FNAL)
 * Make the pathlist file (FNAL)
@@ -52,7 +52,7 @@ At this stage if there are more than 5k files, you will want to break this into 
   
       python split.py
 
-*next pre-stage (if necessary). If you split, you will need to do this for each part. It is useful to run this command in a screen and send the output to a log as it will take a while.
+* next pre-stage (if necessary). If you split, you will need to do this for each part. It is useful to run this command in a screen and send the output to a log as it will take a while.
 
       samweb prestage-dataset --defname <defname> >prestage_log.txt  
 
@@ -182,14 +182,15 @@ Note, before actually building the container, we have to download some security 
     
 * make a directory for your files to go
      
-     mkdir data
+      mkdir data
 
 * copy the transfer script
-
-    cp ../xrootd_xfer.py
+ 
+     cp ../xrootd_xfer.py
     
 * Edit the file xrootd_xfer.py (or make a new version). In the main function, edit FUSER to your tufts username, and SAMPLE_NAME to be the def name of the sample you are transferring.
-*NOTE: If I split the definition at the start I make multiple copies of the script in the same folder so that I can transfer them simultaneously.
+
+* NOTE: If I split the definition at the start I make multiple copies of the script in the same folder so that I can transfer them simultaneously.
 
 * At this point you should have a data folder, the xfer script(s), and a pathlist(s) for the sample
 
