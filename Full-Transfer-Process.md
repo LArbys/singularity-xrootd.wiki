@@ -2,7 +2,7 @@ Welcome to the singularity-xrootd wiki! This wiki will walk through each step of
 
 # Summary
 
-These instructions have the specific case of members of the Tufts group in mind when providing example instructions. We use the meitner machine here to build the containers. A similar process will work on any local computer.
+These instructions have the specific case of members of the Tufts group in mind when providing example instructions. We use the meitner machine here to build the containers. A similar process will work on any local computer. For assistance on most steps, contact [katie.mason@tufts.edu]. For assistance merging large file sets, contact [Joshua.Mills@tufts.edu].
 
 ## pre-reqs
 
@@ -202,7 +202,7 @@ NOTE: your container is tied to the fermi certificates. You will need to log on 
 
 # Merge the files
 The method used here depends on the file type
-## dlana (or other large files) [Joshua.Mills@tufts.edu]
+## dlana (or other large files) 
 First: Strip the Files
 The dlana files are fairly large. Presently they contain most all of the reconstruction trees all put together. However, for the final analyses typically we only need a few specific ntuple style trees, rather than upstream variables. So in order to hadd a sample into one file and keep it a workable size we usually want to strip away unnecessary root trees. We do this using the rootcp function. 
 
@@ -238,7 +238,14 @@ Now you have a hadded sample of stripped dlana files.
 
 This is actually a simpler process than for large files, as dlfilter files are fairly small. We have a specialized script to merge and separate dlfilter files. Each file you transfer in this set has separate directories for each of the dl filters. This script has as an output a dlana file for each of the  various dlfilters.
 
-In order to run this, you need a container with root and python. I just used the same container I used for transferring. You also want to run this in a screen as it will take a few hours if the set is large.
+In order to run this, you need a container with root and python. The steps for the container are the same as for merging other file types. You also want to run this in a screen as it will take a few hours if the set is large.
+
+* First you need to make sure your tufts environment has ROOT. On Tufts, whether you are on fastx as noted above, or an interactive job, or setting up a grid job, you can get ROOT by opening a container. 
+
+      module load singularity
+      singularity shell --nv /cluster/tufts/wongjiradlab/larbys/larbys-containers/singularity_ubdl_deps_py2_10022019.simg 
+      bash
+      source /usr/local/root/root-6.16.00/bin/thisroot.sh 
 
 * First copy the script over to your directory and make an input list (temp.list)
 
