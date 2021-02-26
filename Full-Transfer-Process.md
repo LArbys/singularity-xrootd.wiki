@@ -234,9 +234,49 @@ This is an array of 16 grid jobs that each grab a 16th of the sample in data_str
 
 Now you have a hadded sample of stripped dlana files.
 
-## dlfilter
+## dlfilter files
 
-# Get the POT of the transferred files
+This is actually a simpler process than for large files, as dlfilter files are fairly small. We have a specialized script to merge and separate dlfilter files. Each file you transfer in this set has separate directories for each of the dl filters. This script has as an output a dlana file for each of the  various dlfilters.
+
+In order to run this, you need a container with root and python. I just used the same container I used for transferring. You also want to run this in a screen as it will take a few hours if the set is large.
+
+* First copy the script over to your directory and make an input list (temp.list)
+
+      cd /cluster/tufts/wongjiradlab/larbys/data/mcc9/<yourdefname>
+      scp ../merge_fvv.py
+      ls data/*root >temp.list
+
+* Edit the merge script to change the output name you want.
+
+* Run the script
+   
+      python merge_fvv.py
+
+# Get the POT of the transferred files (on FNAL)
+
+We do this after transfer is complete in case of failures in transfer.
+
+* First on tufts, make a list of all the transferred files without the full tufts path.
+
+* Copy this over to your working directory on FNAL
+
+* Setup FNAL
+
+      source /cvmfs/uboone.opensciencegrid.org/products/setup_uboone.sh
+      setup uboonecode v08_00_00_40 -q e17:prof
+      kinit <fnal-username>
+      kx509
+      voms-proxy-init -noregen -rfc -voms fermilab:/Fermilab/uboone/Role=Analysis
+
+* Go to your working directory
+
+* Copy the script over
+
+      cp /uboone/data/users/kmason/POTcounting/get_pot_forNewFilterList.py .
+
+* Run the script 
+
+      python get_pot_forNewFilterList.py <list of transferred files>
 
 
 
