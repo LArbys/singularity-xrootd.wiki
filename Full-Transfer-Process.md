@@ -210,8 +210,8 @@ First you need to make sure your tufts environment has ROOT. On Tufts, whether y
 `module load singularity` will load the singularity module. Then `singularity shell --nv /cluster/tufts/wongjiradlab/larbys/larbys-containers/singularity_ubdl_deps_py2_10022019.simg` will start the container. `bash` will then enter a bash shell. 
 
 Now you're inside the container you can get ROOT with: `source /usr/local/root/root-6.16.00/bin/thisroot.sh` Now you're ready to run rootcp. Typically our samples are stored in `/cluster/tufts/wongjiradlab/larbys/data/mcc9/[SAMPLE]/` and the files are then stored in a `data/` folder. I create a `data_stripped/` folder to hold the stripped versions of the same files. Then I write a pair of Tufts Grid job submission scripts, one to submit, and one to describe the job. For example I use:
-`/cluster/tufts/wongjiradlab/jmills09/ubdl_gen2/submit_rootcp_script.sh`
-`/cluster/tufts/wongjiradlab/jmills09/ubdl_gen2/job_rootcp_script.sh`
+`/cluster/tufts/wongjiradlab/jmills09/ubdl_gen2/gridscripts/submit_rootcp_script.sh`
+`/cluster/tufts/wongjiradlab/jmills09/ubdl_gen2/gridscripts/job_rootcp_script.sh`
 The submit script asks for an array of jobs from 0-X where each job performs rootcp on Y files, where X*Y = #Files in SAMPLE. I've found a job can run in about 2 hours and rootcp 200 files, and usually that keeps the size of the job array to a reasonable amount of nodes. 
 
 But for the actual meat of the code that happens in the job_rootcp_script.sh
@@ -228,8 +228,8 @@ After that you have a set of files in data_stripped that mirror those in data/ b
 
 Second Step: Hadd data_stripped/
 Next we have to hadd those up with ROOT. If your sample is small enough `hadd sample.root data_stripped/merged*root` will handle this entire step. But if the sample has a lot of files I break it up with another job submission on the tufts cluster:
-`/cluster/tufts/wongjiradlab/jmills09/ubdl_gen2/submit_haddjob.sh`
-`/cluster/tufts/wongjiradlab/jmills09/ubdl_gen2/job_haddjobs.sh`
+`/cluster/tufts/wongjiradlab/jmills09/ubdl_gen2/gridscripts/submit_haddjob.sh`
+`/cluster/tufts/wongjiradlab/jmills09/ubdl_gen2/gridscripts/job_haddjobs.sh`
 This is an array of 16 grid jobs that each grab a 16th of the sample in data_stripped/ and then run hadd on them. After that I hadd those 16 files into one mega file. Note there are 16 grid jobs because I leverage the name scheme of the merged_*root files. They have a hexadecimal string at the end of them, so each job in the array is responsible for hadding merged_dlana_0*root -> merged_dlana_f*root. 
 
 Now you have a hadded sample of stripped dlana files.
