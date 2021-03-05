@@ -186,9 +186,9 @@ Note, before actually building the container, we have to download some security 
 
 * copy the transfer script
  
-     cp ../xrootd_xfer.py
+     cp ../xrootd_xfer.sh
     
-* Edit the file xrootd_xfer.py (or make a new version). In the main function, edit FUSER to your tufts username, and SAMPLE_NAME to be the def name of the sample you are transferring.
+* Edit the file xrootd_xfer.sh (or make a new version). In the main function, edit FUSER to your tufts username, and SAMPLE_NAME to be the def name of the sample you are transferring.
 
 * NOTE: If I split the definition at the start I make multiple copies of the script in the same folder so that I can transfer them simultaneously.
 
