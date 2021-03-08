@@ -80,7 +80,8 @@ This step makes a list of all of the files in the data set, the transfer script 
 
 * ls to look at the contents. If a folder already exists that matches the files you want to copy, go into that folder. Otherwise, make a new folder and go into it. (i.e. mcc9_v13_bnbnue_corsika)
 
-* copy your pathlist files from fermilab to this location. At this stage, you can remove the "running" from the end of the file name.
+* copy your pathlist files from fermilab to this location.
+* IMPORTANT: We have to change the paths in this pathlist to use xrootd. If you wish, you can edit the transfer script later on to do this easier, but I just find and replace in a text editor. (/pnfs -> /pnfs/fnal.gov/usr)
 
 
 # Get certificates
