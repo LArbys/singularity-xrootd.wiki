@@ -81,8 +81,6 @@ This step makes a list of all of the files in the data set, the transfer script 
 * ls to look at the contents. If a folder already exists that matches the files you want to copy, go into that folder. Otherwise, make a new folder and go into it. (i.e. mcc9_v13_bnbnue_corsika)
 
 * copy your pathlist files from fermilab to this location.
-* IMPORTANT: We have to change the paths in this pathlist to use xrootd. If you wish, you can edit the transfer script later on to do this easier, but I just find and replace in a text editor. (/pnfs -> /pnfs/fnal.gov/usr)
-
 
 # Get certificates
 
@@ -152,14 +150,15 @@ Note, before actually building the container, we have to download some security 
 * copy xfer_xrootd.img to the directory on the tufts cluster you created previously once it finishes. This may take a few minutes.
 
 # Define the setup of files to transfer and transfer them
+* NOTE: fastx node is shutting down, now we need to run an interactive job
 
-*log into tufts fastx - this allows you to run in a screen for long jobs 
+*log into tufts  - this allows you to run in a screen for long jobs 
     
-      ssh your-username@fastx-dev.cluster.tufts.edu
+      ssh your-username@login.pax.tufts.edu
 
-* create a screen so that you can close your terminal without killing the transfer
+* create an interactive job (IMPORTANT!)
     
-      screen -S <screenname>
+      srun --pty  -p wongjiradlab --mem-per-cpu=4000 --time=24:00:00 bash
 
 * go to the directory you copied the container to.  In that directory run this to start the container:
  
@@ -189,7 +188,7 @@ Note, before actually building the container, we have to download some security 
  
      cp ../xrootd_xfer.sh
     
-* Edit the file xrootd_xfer.sh (or make a new version). In the main function, edit FUSER to your tufts username, and SAMPLE_NAME to be the def name of the sample you are transferring.
+* Edit the file xrootd_xfer.sh (or make a new version). In the main function, edit FUSER to your tufts username, and SAMPLE_NAME to be the def name of the sample you are transferring. There are two options for transferring, xrdcp and rsync. Use the rsync line for now as xrdcp doesn't work currently in interactive jobs on the cluster.
 
 * NOTE: If I split the definition at the start I make multiple copies of the script in the same folder so that I can transfer them simultaneously.
 
