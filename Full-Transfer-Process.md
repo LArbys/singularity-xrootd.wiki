@@ -188,7 +188,7 @@ Note, before actually building the container, we have to download some security 
  
      cp ../xrootd_xfer.sh
     
-* Edit the file xrootd_xfer.sh (or make a new version). In the main function, edit FUSER to your tufts username, and SAMPLE_NAME to be the def name of the sample you are transferring. There are two options for transferring, xrdcp and rsync. Use the rsync line for now as xrdcp doesn't work currently in interactive jobs on the cluster.
+* Edit the file xrootd_xfer.sh (or make a new version). In the main function, edit FUSER to your tufts username, and SAMPLE_NAME to be the def name of the sample you are transferring. There are two options for transferring, xrdcp and rsync. Use the rsync line for now as xrdcp doesn't work currently in interactive jobs on the cluster. Alternatively, you can log into the xfer node and use xrdcp, you just have to change the paths of the files you are transferring from /pnfs to /pnfs/fnal.gov/usr
 
 * NOTE: If I split the definition at the start I make multiple copies of the script in the same folder so that I can transfer them simultaneously.
 
