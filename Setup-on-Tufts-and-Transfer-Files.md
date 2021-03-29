@@ -39,7 +39,7 @@ We now split into one of two paths depending on the file type you are transferri
 
 * copy the transfer script
  
-     cp ../xrootd_script_dlfilter.sh .
+      cp ../xrootd_script_dlfilter.sh .
     
 * Edit the file xrootd_script_dlfilter.sh (or make a new version). In the main function, edit FUSER to your tufts username, and SAMPLE_NAME to be the def name of the sample you are transferring. There are two options for transferring, xrdcp and rsync. Use xrdcp for now. Also change the for loop to reflect the number of files in your pathlist
 
@@ -65,18 +65,18 @@ The first part of the process is the same as for dlfilter. The transfer script h
 
 * copy the transfer script
  
-     cp ../xrootd_script_dlana.sh .
+      cp ../xrootd_script_dlana.sh .
     
 * Edit the file xrootd_script_dlana.sh (or make a new version). In the main function, edit FUSER to your tufts username, and SAMPLE_NAME to be the def name of the sample you are transferring. This scripts assumes you split your def into multiple parts, edit this out if necessary. There are two options for transferring, xrdcp and rsync. Use xrdcp for now. Also change the for loop to reflect the number of files in your pathlist.
 
 * We use rootcp to make small files containing an individual object we want to keep, then hadd to combine the single trees in one file. In the example script we keep the dlana dir (contains finalvertexvariables) and the pot summary tree. You can add or remove trees as necessary using the same format. EX:
 
-       rootcp ${SAMPLE_DIR}/data_stripped/tmp${PART}_${LINENUM}/${FILENAME}:*dlana* ${SAMPLE_DIR}/data_stripped/tmp${PART}_${LINENUM}/${CORENAME}_part_dlana.root
+      rootcp ${SAMPLE_DIR}/data_stripped/tmp${PART}_${LINENUM}/${FILENAME}:*dlana* ${SAMPLE_DIR}/data_stripped/tmp${PART}_${LINENUM}/${CORENAME}_part_dlana.root
       rootcp ${SAMPLE_DIR}/data_stripped/tmp${PART}_${LINENUM}/${FILENAME}:*potsummary* ${SAMPLE_DIR}/data_stripped/tmp${PART}_${LINENUM}/${CORENAME}_part_pot.root
       hadd ${SAMPLE_DIR}/data_stripped/${CORENAME}_stripped.root ${SAMPLE_DIR}/data_stripped/tmp${PART}_${LINENUM}/${CORENAME}_part*root
 
 
-*If using xrdcp option, you  have to change the start of the paths of the files you are transferring from /pnfs to /pnfs/fnal.gov/usr  I use atom and just find and replace the paths.
+* If using xrdcp option, you  have to change the start of the paths of the files you are transferring from /pnfs to /pnfs/fnal.gov/usr  I use atom and just find and replace the paths.
 
 * NOTE: If I split the definition at the start I make multiple copies of the script in the same folder so that I can transfer them simultaneously.
 
