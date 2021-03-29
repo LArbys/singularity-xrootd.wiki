@@ -32,7 +32,7 @@ When you first transfer, you should already have an idea if the sample will fall
 
 Once you have finished your checks and decided if your sample falls in category 1/2.
 
-1. If you are ready to delete, for now email [tts-research@tufts.edu] to submit folder delete request. Include the full path to deleteme folder. They will take care of it for you
+1. If you are ready to delete, for now email [tts-research@tufts.edu] to submit folder delete request. Include the full path to deleteme folder. They will take care of it for you.
 
 2. If you are saving the individual data folders, you can still clean up the folder by removing the container files and any script copies you made. 
 
