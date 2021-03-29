@@ -15,4 +15,4 @@ We need to  generate certificates to allow us to use xrdcp to get files off  fna
       kx509
       voms-proxy-init -noregen -rfc -voms fermilab:/fermilab/uboone/Role=Analysis
 
-*copy this output to a document somewhere if it is your first time setting up as you will need it when setting up the container on tufts
+* Copy this output to a document somewhere if it is your first time setting up as you will need it when setting up the container on tufts
