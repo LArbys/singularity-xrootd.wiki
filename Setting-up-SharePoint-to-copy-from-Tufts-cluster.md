@@ -17,7 +17,7 @@ Note: (03/29/2021, Katie M.) I have only tested this so far with my machine, win
       cd users/Download/rclone/
       ./rclone.exe authorize "onedrive"
 
-* This should open a window in your browser with a really long access code. {"access_token":"..."}  Copy the whole thing and paste it somewhere, you will need this later.
+* This should open a window in your browser with a really long access code. {"access_token":"..."}  Copy the whole thing and paste it somewhere, you will need this later. A text editor would be best, notepad on windows put new lines
 
 * Login to the tufts cluster
   
@@ -25,10 +25,10 @@ Note: (03/29/2021, Katie M.) I have only tested this so far with my machine, win
 
 * edit your bashrc
 
-      vim .bashrc 
+      vim ~/.bashrc 
       # added to last line: 
       alias rclone=/cluster/tufts/rt/tphimm01/rclone-v1.53.1-linux-amd64/rclone
-      source .bashrc
+      source ~/.bashrc
 
 * Configure rclone (type the first command, then enter the next lines as prompted) ENTER = hit the enter button.
 
@@ -40,7 +40,11 @@ Note: (03/29/2021, Katie M.) I have only tested this so far with my machine, win
       ENTER
       n
       n
-      authorize "onedrive"
       <paste your access token here>
+      1
+      0
+      y
+      y
+      q
 
 * That's it, you can now use rclone whenever you want to move files onto sharepoint
