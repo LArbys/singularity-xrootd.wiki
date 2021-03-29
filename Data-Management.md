@@ -36,7 +36,7 @@ Once you have finished your checks and decided if your sample falls in category 
 
 2. If you are saving the individual data folders, you can still clean up the folder by removing the container files and any script copies you made. 
 
-3. If it is one of the core data sets (type 3), you can also clean up the folder like for type 3 at this point.
+3. If it is one of the core data sets (type 3), you can also clean up the folder like for type 2 at this point.
 
 # Cloud Storage
 
