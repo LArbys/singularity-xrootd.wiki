@@ -1,6 +1,8 @@
 # Data Management 
 
-It is important to keep track of the data we currently store on Tufts for many reasons. We have a storage quota and some file types we work with are large. We also want to make sure to keep track of which files are already available on tufts and whether or not they are up to date. Generally the files you transfer over will fall into one of three categories. 
+It is important to keep track of the data we currently store on Tufts for many reasons. We have a storage quota and some file types we work with are large.  On the Tufts cluster login `showquota` will tell you how much space the group has currently.
+
+We also want to make sure to keep track of which files are already available on tufts and whether or not they are up to date. Generally the files you transfer over will fall into one of three categories. 
 
 1. We only need the final merged file(s). All individual files can be deleted. 
 
