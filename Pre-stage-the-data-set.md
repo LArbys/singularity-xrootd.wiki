@@ -29,7 +29,7 @@ At this stage if there are more than 5k files, you will want to break this into 
   
       python split.py
 
-* next pre-stage (if necessary). If you split, you will need to do this for each part. It is useful to run this command in a screen and send the output to a log as it will take a while. An easy way to check if the job is complete is to wc the log file in another screen. Each file takes up one line, so it is simple to track. You can also check the fermi website for your uesrname: [https://samweb.fnal.gov:8483/station_monitor/uboone/stations/uboone/projects]
+* next pre-stage (if necessary). If you split, you will need to do this for each part. It is useful to run this command in a screen and send the output to a log as it will take a while. An easy way to check if the job is complete is to wc the log file in another screen. Each file takes up one line, so it is simple to track. You can also check the fermi website for your uesrname: https://samweb.fnal.gov:8483/station_monitor/uboone/stations/uboone/projects
 
       samweb prestage-dataset --defname <defname> >prestage_log.txt  
 
