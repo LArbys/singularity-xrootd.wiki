@@ -23,5 +23,6 @@ This step makes a list of all of the files in the data set, the transfer script 
 * ls to look at the contents. If a folder already exists that matches the files you want to copy, go into that folder. Otherwise, make a new folder and go into it. (i.e. mcc9_v13_bnbnue_corsika)
 
 * copy your pathlist files from fermilab to this location. To do this, just use scp since they are small. You will need to kinit into fnal.
+      
       export KRB5_CONFIG=/cluster/home/<tuftsuser>/krb5.conf #if this doesn't exist copy /cluster/home/kmason03/krb5.conf to your directory
       kinit <fnaluser>@FNAL.GOV
