@@ -40,7 +40,7 @@ Once you have finished your checks and decided if your sample falls in category 
 
 # Cloud Storage
 
-We have set up a SharePoint repository that is accessible through your Tufts account. Email [taritree.wongjirad@tufts.edu] or [Tom.Phimmasen@tufts.edu] (cc'ing Taritree) if you don't already have access. [SharePoint site] (https://tuftscloud.sharepoint.com/sites/WongjiradLab-01/Shared%20Documents/Forms/AllItems.aspx?viewid=0033ee73%2D3873%2D4f33%2Daa7e%2Da1f5ab5b1460)
+We have set up a SharePoint repository that is accessible through your Tufts account. Email [taritree.wongjirad@tufts.edu] or [Tom.Phimmasen@tufts.edu] (cc'ing Taritree) if you don't already have access. [SharePoint site](https://tuftscloud.sharepoint.com/sites/WongjiradLab-01/Shared%20Documents/Forms/AllItems.aspx?viewid=0033ee73%2D3873%2D4f33%2Daa7e%2Da1f5ab5b1460)
 
 At the time of writing this wiki, it is used to store final merged files. Eventually the final merged files that are not currently used in analyses on Tufts will only be available on SharePoint. You can also use it to store other documents that may be of interest to the whole groups, (i.e pdfs of presentations/papers etc.)
 
@@ -52,7 +52,7 @@ Additionally, you can add local files to your OneDrive folder that you wish to u
 
 # Moving merged files to SharePoint
 
-The final step of transferring is to put a copy of any merged files you made on the sharepoint to allow others to easily work with them and to preserve them. This is true regardless of whether you need to keep the individual files on tufts. Once you perform [first time SharePoint setup](), this step is relatively straightforward
+The final step of transferring is to put a copy of any merged files you made on the sharepoint to allow others to easily work with them and to preserve them. This is true regardless of whether you need to keep the individual files on tufts. Once you perform [first time SharePoint setup](https://github.com/LArbys/singularity-xrootd/wiki/Setting-up-SharePoint-to-copy-from-Tufts-cluster), this step is relatively straightforward
 
 * log onto the xfer node of the Tufts cluster.
 
@@ -78,8 +78,4 @@ The final step of transferring is to put a copy of any merged files you made on 
 * If you have been using the file structure in the tutorial and cleaned up your dir so only the merged files remain it will be: (in this case we are just copying over the whole folder remaining)
 
       rclone copyto "/cluster/tufts/wongjiradlab/larbys/data/mcc9/<samplename>" WongjiradLab-01:"larbys/data/mcc9/<samplename>" -P
-
-
-
-
 
