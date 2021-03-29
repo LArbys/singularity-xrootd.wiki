@@ -2,103 +2,28 @@ Welcome to the singularity-xrootd wiki! This wiki will walk through each step of
 
 # Summary
 
-These instructions have the specific case of members of the Tufts group in mind when providing example instructions. We use the meitner machine here to build the containers. A similar process will work on any local computer. For assistance on most steps, contact [katie.mason@tufts.edu]. For assistance merging large file sets, contact [Joshua.Mills@tufts.edu].
+These instructions have the specific case of members of the Tufts group in mind when providing example instructions. We use the meitner machine here to build the containers. A similar process will work on any local computer. For first time users setting up pre-reqs, contact [Taritree.Wongjirad@tufts.edu] for assistance setting up accounts. For assistance on most other steps, contact [katie.mason@tufts.edu]. For assistance specifically merging large file sets, contact [Joshua.Mills@tufts.edu].
 
 ## pre-reqs
 
-* account on the meitner machine
+* account with sudo access on the meitner machine - or other machine with singularity (v 2.7)
 * account on the Tufts-grid
 * a FNAL account
-* sudo access to the meitner machine
 
 ## Steps
+Each step has been given its own page
 
-* Pre-stage the data set (FNAL)
-* Make the pathlist file (FNAL)
-* Setup certificates (FNAL)
-* create singularity container with tools for transferring on (meitner)
-* Define the setup of files to transfer and transfer them (Tufts)
-* Merge the files (Tufts)
-* Get the POT of transferred files (FNAL)
-
-
-# Pre-stage the data set
-This step is necessary only if the data set was processed more than a couple weeks before.
-At this stage if there are more than 5k files, you will want to break this into seperate data sets, just make sure to transfer each data set piece to the same location on tufts.
-
-* NOTE: Throughout this process, use the same fermi gpvm! 
-* Log into the fermi gpvm 
-* Create a work directory
-      
-      cd /uboone/app/users/your-username
-      mkdir xferfiles
-      cd xferfiles
-
-* Setup uboone code (replace the second line with the newest version of uboonecode)
-       
-      source /cvmfs/uboone.opensciencegrid.org/products/setup_uboone.sh
-      setup uboonecode v08_00_00_40 -q e17:prof
-      kinit <fnal-username>
-      kx509
-      voms-proxy-init -noregen -rfc -voms fermilab:/Fermilab/uboone/Role=Analysis
-
-*first split the data set (optional)
-*copy the split script to the working directory of your choice
-   
-      cp /uboone/data/users/kmason/dllee_bookkeeping_xfer_tools/split.py <workdir>
-
-* edit the script based on size of data set, name, and the output name you want
-* run it
-  
-      python split.py
-
-* next pre-stage (if necessary). If you split, you will need to do this for each part. It is useful to run this command in a screen and send the output to a log as it will take a while.
-
-      samweb prestage-dataset --defname <defname> >prestage_log.txt  
-
-
-# Make the pathlist file
-This step makes a list of all of the files in the data set, the transfer script on tufts will use this as an input.
-
-* Copy the example python script to your work directory
-
-      cp /uboone/data/users/kmason/dllee_bookkeeping_xfer_tools/compile_filelist.py .
-
-* Edit the defname variable in the python script to the files you wish to copy. File definitions can be found here: 
- https://microboone-exp.fnal.gov/at_work/AnalysisTools/    Ask someone in the dl group if you need the username and password.
-
-* Run the script
-
-      python compile_filelist.py
-
-* The output should be a directory that contains a pathlist file and json file for the dataset (this tutorial will use the pathlist)
-* Copy the pathlist file to the tufts cluster 
-* In a separate window, log into the tufts cluster. 
-* Go to the data directory (assuming mcc9 in this example)
-
-       cd /cluster/tufts/wongjiradlab/larbys/data/mcc9
-
-* ls to look at the contents. If a folder already exists that matches the files you want to copy, go into that folder. Otherwise, make a new folder and go into it. (i.e. mcc9_v13_bnbnue_corsika)
-
-* copy your pathlist files from fermilab to this location.
-
-# Get certificates
-
-* Log back into Fermilab, once you are ready to start transferring. This will need to be redone every day, so it will make your life easier to do this only once you are ready to transfer and the above steps are complete.
-
-* Setup uboone code again
-
-      source /cvmfs/uboone.opensciencegrid.org/products/setup_uboone.sh
-      setup uboonecode v08_00_00_40 -q e17:prof
-
-* Run the following commands to generate certificates:
-    
-      setup jobsub_client
-      kinit you-username
-      kx509
-      voms-proxy-init -noregen -rfc -voms fermilab:/fermilab/uboone/Role=Analysis
-
-*copy this output somewhere as you will need it when setting up the container on tufts
+1. [Pre-stage the data set](https://github.com/LArbys/singularity-xrootd/wiki/Pre-stage-the-data-set) (FNAL)
+2. Make the pathlist file (FNAL)
+3. Setup certificates (FNAL)
+4. Create singularity container with tools for transferring on (meitner)
+5. Define the setup of files to transfer and transfer them (Tufts)
+6. Merge the files (Tufts)
+7. Get the POT of transferred files (FNAL)
+8. Data Management (Tufts)
+      a. Remove or decide to preserve individual files
+      b. Clean up Transfer directory
+      c. Move merged files to SharePoint
 
 # Creating the singularity container 
 
