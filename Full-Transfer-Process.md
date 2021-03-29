@@ -18,46 +18,12 @@ Each step has been given its own page
 3. [Setup certificates](https://github.com/LArbys/singularity-xrootd/wiki/Get-Certificates)  (FNAL)
 4. [Create singularity container](https://github.com/LArbys/singularity-xrootd/wiki/Creating-the-Singularity-Container) (meitner)
 5. [Setup on Tufts and Transfer Files](https://github.com/LArbys/singularity-xrootd/wiki/Setup-on-Tufts-and-Transfer-Files) (Tufts)
-6. [Merge the files]() (Tufts)
-7. [Get the POT of transferred files]() (FNAL)
-8. [Data Management]() (Tufts)
+6. [Merge the files](https://github.com/LArbys/singularity-xrootd/wiki/Merge-the-transferred-Files) (Tufts)
+7. [Get the POT of transferred files](https://github.com/LArbys/singularity-xrootd/wiki/Calculate-POT-of-Sample) (FNAL)
+8. [Data Management](https://github.com/LArbys/singularity-xrootd/wiki/Data-Management) (Tufts)
 
       a. Remove or decide to preserve individual files
+
       b. Clean up Transfer directory
+
       c. Move merged files to SharePoint
-
-# Get the POT of the transferred files (on FNAL)
-
-We do this after transfer is complete in case of failures in transfer.
-
-* First on tufts, make a list of all the transferred files without the full tufts path.
-
-* Copy this over to your working directory on FNAL
-
-* Setup FNAL
-
-      source /cvmfs/uboone.opensciencegrid.org/products/setup_uboone.sh
-      setup uboonecode v08_00_00_40 -q e17:prof
-      kinit <fnal-username>
-      kx509
-      voms-proxy-init -noregen -rfc -voms fermilab:/Fermilab/uboone/Role=Analysis
-
-* Go to your working directory
-
-* Copy the script over
-
-      cp /uboone/data/users/kmason/POTcounting/get_pot_forNewFilterList.py .
-
-* Run the script 
-
-      python get_pot_forNewFilterList.py <list of transferred files>
-
-
-
-
-       
-
-
-
-      
-
