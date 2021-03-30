@@ -34,4 +34,26 @@ This method relies on finding the parent file info of the transferred files. We 
 
 Since we have to strip down larger files, the samweb parent information on fnal is not retained. Therefore we rely on the potsummary tree in the files. It is important to keep this tree when stripping down the file. 
 
-WIKI IN PROGRESS HERE - NEED TO ADD A TEMPLATE SCRIPT + EXPLANATION 
+* First go into a container containing py3 and root. This is one example:
+
+      cd /cluster/tufts/wongjiradlab/kmason03/ubdl
+      source scripts/tufts_start_container_py3.sh
+      bash
+      source setenv_py3.sh
+      source configure.sh
+
+* Now go into your transfer directory and copy in the POT script
+
+      cd /cluster/tufts/wongjiradlab/larbys/data/mcc9/<samplename>
+      scp ../sum_pot.py
+
+* Going into a text editor you'll see that the input is a txt list of all the files you transferred. This script will work either over each individual file or on your fina merged file. So in your directory make whichever list you want
+
+      ls data_stripped/*.root >temp.list
+      or
+      ls <mergedfile> >temp.list
+
+* Then just run the script. It will print out the POT value
+
+      python sum_pot.py
+      s
