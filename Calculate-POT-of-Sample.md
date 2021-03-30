@@ -56,4 +56,4 @@ Since we have to strip down larger files, the samweb parent information on fnal 
 * Then just run the script. It will print out the POT value
 
       python sum_pot.py
-      s
+      
